@@ -8,9 +8,23 @@ Before installing, review:
 - [Required Hardware (Tempest, Raspberry Pi, Display)](Hardware-Requirements)
 - [Screenshots](Screenshots)
 
-## Quickstart (Recommended)
+## Quickstart (Recommended, No Repo Clone)
 
-Run one bootstrap command from repo root on the Pi:
+Run bootstrap directly on the Pi:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/chrisroden/tempest-weather-pi-console/main/scripts/pi/bootstrap-pi.sh -o bootstrap-pi.sh
+chmod +x bootstrap-pi.sh
+./bootstrap-pi.sh --download-release \
+	--backend-archive-url "https://github.com/chrisroden/tempest-weather-pi-console/releases/download/<tag>/tempest-backend-linux-arm64.tar.gz" \
+	--ui-archive-url "https://github.com/chrisroden/tempest-weather-pi-console/releases/download/<tag>/tempest-ui-linux-arm64.tar.gz"
+```
+
+Replace `<tag>` with a release tag like `v1.2.3`.
+
+## Quickstart (From Cloned Repo)
+
+If you already cloned the repository, run from repo root:
 
 ```bash
 chmod +x scripts/pi/*.sh
@@ -23,7 +37,7 @@ What bootstrap does:
 - publishes backend/UI to `publish/backend` and `publish/ui`
 - launches `install-pi.sh` with those publish directories
 
-If you prefer prebuilt artifacts instead of building on the Pi:
+If you prefer prebuilt artifacts instead of building on the Pi (from a cloned repo):
 
 ```bash
 ./scripts/pi/bootstrap-pi.sh \

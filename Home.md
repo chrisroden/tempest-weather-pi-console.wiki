@@ -45,6 +45,30 @@ It is not a generic weather app and requires:
 - [Quick Tour (Annotated UI Walkthrough)](Quick-Tour)
 - [Icon Legend](Icon-Legend)
 
+## One-Command Install (No Repo Clone)
+
+On your Raspberry Pi, run this to download and start the installer bootstrap:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/chrisroden/tempest-weather-pi-console/main/scripts/pi/bootstrap-pi.sh -o bootstrap-pi.sh
+chmod +x bootstrap-pi.sh
+./bootstrap-pi.sh --download-release \
+	--backend-archive-url "https://github.com/chrisroden/tempest-weather-pi-console/releases/download/<tag>/tempest-backend-linux-arm64.tar.gz" \
+	--ui-archive-url "https://github.com/chrisroden/tempest-weather-pi-console/releases/download/<tag>/tempest-ui-linux-arm64.tar.gz"
+```
+
+Replace `<tag>` with a release tag like `v1.2.3`.
+
+Prefer click-download?
+
+- Open: `https://github.com/chrisroden/tempest-weather-pi-console/blob/main/scripts/pi/bootstrap-pi.sh`
+- Click `Raw`, save as `bootstrap-pi.sh`, then run:
+
+```bash
+chmod +x bootstrap-pi.sh
+./bootstrap-pi.sh --help
+```
+
 ## Additional Deployment Details
 
 For manual and advanced deployment workflows, see:
