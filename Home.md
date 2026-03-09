@@ -64,6 +64,8 @@ Run `bootstrap-pi.sh` as your normal user (no `sudo`). The script uses `sudo` in
 
 Replace `<tag>` with a release tag like `v1.2.3`.
 
+After you approve the install summary, the installer may sit at `Service status:` for a few minutes on first run while services initialize.
+
 Prefer click-download?
 
 - Open:

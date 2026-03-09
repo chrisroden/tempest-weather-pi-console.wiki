@@ -27,6 +27,9 @@ Run `bootstrap-pi.sh` as your normal user (no `sudo`). The script uses `sudo` in
 
 Replace `<tag>` with a release tag like `v1.2.3`.
 
+After you approve the install summary, the installer performs final service checks.
+It may pause at `Service status:` for a few minutes on first run while backend/UI start.
+
 Common errors and fixes:
 
 - `mkdir: cannot create directory '//publish'`
