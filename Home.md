@@ -54,9 +54,7 @@ mkdir -p ~/tempest-bootstrap
 cd ~/tempest-bootstrap
 
 curl -fsSL https://raw.githubusercontent.com/chrisroden/tempest-weather-pi-console/main/scripts/pi/bootstrap-pi.sh -o bootstrap-pi.sh
-curl -fsSL https://raw.githubusercontent.com/chrisroden/tempest-weather-pi-console/main/scripts/pi/install-pi.sh -o install-pi.sh
 chmod +x bootstrap-pi.sh
-chmod +x install-pi.sh
 ./bootstrap-pi.sh --download-release \
 	--backend-archive-url "https://github.com/chrisroden/tempest-weather-pi-console/releases/download/<tag>/tempest-backend-linux-arm64.tar.gz" \
 	--ui-archive-url "https://github.com/chrisroden/tempest-weather-pi-console/releases/download/<tag>/tempest-ui-linux-arm64.tar.gz"
@@ -70,20 +68,17 @@ Prefer click-download?
 
 - Open:
 	- `https://github.com/chrisroden/tempest-weather-pi-console/blob/main/scripts/pi/bootstrap-pi.sh`
-	- `https://github.com/chrisroden/tempest-weather-pi-console/blob/main/scripts/pi/install-pi.sh`
-- Click `Raw` for each, save as `bootstrap-pi.sh` and `install-pi.sh`, then run:
+- Click `Raw`, save as `bootstrap-pi.sh`, then run:
 
 ```bash
 mkdir -p ~/tempest-bootstrap
 cd ~/tempest-bootstrap
 chmod +x bootstrap-pi.sh
-chmod +x install-pi.sh
 ./bootstrap-pi.sh --help
 ```
 
 Troubleshooting:
 
-- `chmod: cannot access '/home/<user>/install-pi.sh'`: download `install-pi.sh` into the same folder as `bootstrap-pi.sh`.
 - `mkdir: cannot create directory '//publish'`: run from a normal writable directory like `~/tempest-bootstrap`, not from `/`.
 
 ## Additional Deployment Details

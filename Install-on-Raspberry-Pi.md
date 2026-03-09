@@ -17,9 +17,7 @@ mkdir -p ~/tempest-bootstrap
 cd ~/tempest-bootstrap
 
 curl -fsSL https://raw.githubusercontent.com/chrisroden/tempest-weather-pi-console/main/scripts/pi/bootstrap-pi.sh -o bootstrap-pi.sh
-curl -fsSL https://raw.githubusercontent.com/chrisroden/tempest-weather-pi-console/main/scripts/pi/install-pi.sh -o install-pi.sh
 chmod +x bootstrap-pi.sh
-chmod +x install-pi.sh
 ./bootstrap-pi.sh --download-release \
 	--backend-archive-url "https://github.com/chrisroden/tempest-weather-pi-console/releases/download/<tag>/tempest-backend-linux-arm64.tar.gz" \
 	--ui-archive-url "https://github.com/chrisroden/tempest-weather-pi-console/releases/download/<tag>/tempest-ui-linux-arm64.tar.gz"
@@ -31,9 +29,6 @@ Replace `<tag>` with a release tag like `v1.2.3`.
 
 Common errors and fixes:
 
-- `chmod: cannot access '/home/<user>/install-pi.sh'`
-	- Cause: `install-pi.sh` is missing.
-	- Fix: Download `install-pi.sh` into the same directory as `bootstrap-pi.sh`.
 - `mkdir: cannot create directory '//publish'`
 	- Cause: bootstrap was run from an unexpected path and resolved repo root as `/`.
 	- Fix: run from a user-writable folder like `~/tempest-bootstrap` as shown above.
