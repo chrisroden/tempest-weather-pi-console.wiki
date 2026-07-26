@@ -200,32 +200,39 @@ sudo journalctl -u tempest-backend -f
 sudo journalctl -u tempest-ui -f
 ```
 
-## UI Reboot button (passwordless sudo)
+## UI Restart, Exit, and Reboot (passwordless sudo)
 
-The in-app **Reboot** control runs `sudo reboot` as the **service user** (the account configured for `tempest-ui.service`, often the user who ran the installer).
+The in-app controls run as the **service user** (the account in `tempest-ui.service` / `tempest-backend.service`) with no interactive password prompt.
 
-That user must be allowed to reboot **without a password**. Otherwise the button appears to do nothing (`sudo` cannot prompt for a password under systemd).
+- **Restart Service & UI** — `sudo systemctl restart tempest-backend.service`, wait for `/health`, then `sudo systemctl restart tempest-ui.service`
+- **Exit** — `sudo systemctl stop` both units (stays down; does not use `pkill`)
+- **Reboot** — `sudo /usr/sbin/reboot`
 
 `install-pi.sh` writes a dedicated sudoers drop-in on install and update:
 
 - File: `/etc/sudoers.d/tempest`
-- Allows passwordless: `/usr/sbin/reboot` and `/usr/bin/systemctl restart tempest-backend.service` for the service user only
+- Allows passwordless for the service user only:
+  - `systemctl restart|stop|start` for `tempest-backend.service` and `tempest-ui.service`
+  - `/usr/sbin/reboot`
+
+In-app **Restart** uses `systemctl` (not home-directory scripts). **Exit** uses `systemctl stop` so units stay down (unlike `pkill`, which races with `Restart=always`).
 
 Manual repair if needed (replace `SERVICE_USER` with your service user from `User=` in the unit file):
 
 ```bash
-echo 'SERVICE_USER ALL=(ALL) NOPASSWD: /usr/bin/systemctl restart tempest-backend.service, /usr/sbin/reboot' \
+echo 'SERVICE_USER ALL=(ALL) NOPASSWD: /usr/bin/systemctl restart tempest-backend.service, /usr/bin/systemctl restart tempest-ui.service, /usr/bin/systemctl stop tempest-backend.service, /usr/bin/systemctl stop tempest-ui.service, /usr/bin/systemctl start tempest-backend.service, /usr/bin/systemctl start tempest-ui.service, /usr/sbin/reboot' \
   | sudo tee /etc/sudoers.d/tempest
 sudo chmod 440 /etc/sudoers.d/tempest
 sudo visudo -cf /etc/sudoers.d/tempest
-sudo -u SERVICE_USER sudo -n -l | grep reboot
+sudo -u SERVICE_USER sudo -n -l
 ```
 
 Notes:
 
 - Match the user to `User=` in `/etc/systemd/system/tempest-ui.service`.
 - Prefer this narrow `NOPASSWD` rule; full passwordless sudo for the account is not required.
-- If the rule names a different account (for example an old default user) or uses `PASSWD:` instead of `NOPASSWD:`, Reboot will fail.
+- If the rule names a different account (for example an old default user) or uses `PASSWD:` instead of `NOPASSWD:`, Restart/Reboot/Exit will fail.
+
 
 ## Advanced Manual Flow
 
