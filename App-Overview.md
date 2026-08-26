@@ -49,6 +49,7 @@ The goal is reliability and readability for always-on use in homes, offices, and
 - Reboot host from in-app menu
 - Exit app from in-app menu
 - Theme selection from in-app menu
+- About dialog: installed version, Check for updates, Update now with live log, then Restart
 
 ## Runtime Topology
 

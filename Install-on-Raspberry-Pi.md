@@ -200,28 +200,41 @@ sudo journalctl -u tempest-backend -f
 sudo journalctl -u tempest-ui -f
 ```
 
-## UI Restart, Exit, and Reboot (passwordless sudo)
+## UI Restart, Exit, Reboot, and Update (passwordless sudo)
 
 The in-app controls run as the **service user** (the account in `tempest-ui.service` / `tempest-backend.service`) with no interactive password prompt.
 
 - **Restart Service & UI** — `sudo systemctl restart tempest-backend.service`, wait for `/health`, then `sudo systemctl restart tempest-ui.service`
 - **Exit** — `sudo systemctl stop` both units (stays down; does not use `pkill`)
 - **Reboot** — `sudo /usr/sbin/reboot`
+- **About → Check for updates** — compares `/opt/tempest/VERSION` to the latest GitHub release (no sudo). If you are already current, About says so. If a newer release exists, **Update now** appears.
+- **About → Update now** — `sudo -n /usr/local/sbin/tempest-update` (runs `/opt/tempest/install-pi.sh --update --yes --keep-ui-running`) and streams progress in the dialog. On success, tap **Restart** (the UI is not restarted automatically).
 
-`install-pi.sh` writes a dedicated sudoers drop-in on install and update:
+`install-pi.sh` writes a dedicated sudoers drop-in and update helper on install and update:
 
 - File: `/etc/sudoers.d/tempest`
+- Helper: `/usr/local/sbin/tempest-update` (root-owned)
+- Installer copy: `/opt/tempest/install-pi.sh` (root-owned `755`)
 - Allows passwordless for the service user only:
   - `systemctl restart|stop|start` for `tempest-backend.service` and `tempest-ui.service`
   - `/usr/sbin/reboot`
+  - `/usr/local/sbin/tempest-update`
 
 In-app **Restart** uses `systemctl` (not home-directory scripts). **Exit** uses `systemctl stop` so units stay down (unlike `pkill`, which races with `Restart=always`).
+
+Existing Pis need **one** CLI update or reinstall of a release that writes the helper and extra sudoers line before About can apply updates:
+
+```bash
+sudo /opt/tempest/install-pi.sh --update --yes
+```
 
 Manual repair if needed (replace `SERVICE_USER` with your service user from `User=` in the unit file):
 
 ```bash
-echo 'SERVICE_USER ALL=(ALL) NOPASSWD: /usr/bin/systemctl restart tempest-backend.service, /usr/bin/systemctl restart tempest-ui.service, /usr/bin/systemctl stop tempest-backend.service, /usr/bin/systemctl stop tempest-ui.service, /usr/bin/systemctl start tempest-backend.service, /usr/bin/systemctl start tempest-ui.service, /usr/sbin/reboot' \
-  | sudo tee /etc/sudoers.d/tempest
+sudo tee /etc/sudoers.d/tempest >/dev/null <<'EOF'
+SERVICE_USER ALL=(ALL) NOPASSWD: /usr/bin/systemctl restart tempest-backend.service, /usr/bin/systemctl restart tempest-ui.service, /usr/bin/systemctl stop tempest-backend.service, /usr/bin/systemctl stop tempest-ui.service, /usr/bin/systemctl start tempest-backend.service, /usr/bin/systemctl start tempest-ui.service, /usr/sbin/reboot
+SERVICE_USER ALL=(ALL) NOPASSWD: /usr/local/sbin/tempest-update
+EOF
 sudo chmod 440 /etc/sudoers.d/tempest
 sudo visudo -cf /etc/sudoers.d/tempest
 sudo -u SERVICE_USER sudo -n -l
@@ -231,7 +244,7 @@ Notes:
 
 - Match the user to `User=` in `/etc/systemd/system/tempest-ui.service`.
 - Prefer this narrow `NOPASSWD` rule; full passwordless sudo for the account is not required.
-- If the rule names a different account (for example an old default user) or uses `PASSWD:` instead of `NOPASSWD:`, Restart/Reboot/Exit will fail.
+- If the rule names a different account (for example an old default user) or uses `PASSWD:` instead of `NOPASSWD:`, Restart/Reboot/Exit/Update will fail.
 
 
 ## Advanced Manual Flow
