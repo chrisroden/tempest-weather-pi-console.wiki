@@ -35,7 +35,7 @@ Callouts:
 1. Themes: switch color theme
 2. Restart Service and UI: controlled recovery action
 3. Reboot: reboot host device
-4. About: installed version, check GitHub for updates, apply update, then Restart
+4. About: installed version, auto-check GitHub, Update now if a newer release exists, then Restart
 5. Exit: close UI process
 
 ## Tour 3: Status and Health Messaging
