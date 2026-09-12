@@ -157,6 +157,8 @@ Uninstall:
 ./scripts/pi/uninstall-pi.sh
 ```
 
+Uninstall removes `/opt/tempest` and leftover `/opt/tempest.bak.pre-update-*` backup copies.
+
 Smoke test after install:
 
 ```bash
@@ -226,6 +228,14 @@ Existing Pis need **one** CLI update or reinstall of a release that writes the h
 
 ```bash
 sudo /opt/tempest/install-pi.sh --update --yes
+```
+
+`--update` also deletes leftover `/opt/tempest.bak.pre-update-*` directories (full copies of the install from earlier versions). That runs even when you are already on the latest release, so after this installer is on the Pi you can reclaim disk with the same command. Extract dirs under `/tmp` are removed when the update finishes or fails.
+
+To reclaim space on a Pi that still has the old copies:
+
+```bash
+sudo rm -rf /opt/tempest.bak.pre-update-*
 ```
 
 Manual repair if needed (replace `SERVICE_USER` with your service user from `User=` in the unit file):
