@@ -238,6 +238,14 @@ To reclaim space on a Pi that still has the old copies:
 sudo rm -rf /opt/tempest.bak.pre-update-*
 ```
 
+**Update runs but the version does not change:** installers up to and including v1.1.15 could exit at the end of `--update` (after swapping binaries, before writing `/opt/tempest/VERSION`, refreshing `/opt/tempest/install-pi.sh`, or restarting services), so About kept showing the old version and every later update reran the same stale installer. Fixed in v1.1.16. To recover, run the fixed installer from `main` once:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/chrisroden/tempest-weather-pi-console/main/scripts/pi/install-pi.sh | sudo bash -s -- --update --yes
+```
+
+After that, in-app and CLI updates work normally. Confirm with `cat /opt/tempest/VERSION`.
+
 Manual repair if needed (replace `SERVICE_USER` with your service user from `User=` in the unit file):
 
 ```bash
