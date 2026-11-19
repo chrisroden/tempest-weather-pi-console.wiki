@@ -47,8 +47,9 @@ chmod +x scripts/pi/*.sh
 
 What bootstrap does:
 
-- installs prerequisites (`curl`, `jq`, `tar`, `.NET` if missing)
-- publishes backend/UI to `publish/backend` and `publish/ui`
+- installs prerequisites (`curl`, `jq`, `tar`)
+- for `--build-local` (default): installs or upgrades **.NET 10 SDK** (+ runtimes) when missing or older than 10.x, then publishes backend/UI to `publish/backend` and `publish/ui`
+- for `--download-release`: skips the SDK install (release archives are self-contained)
 - launches `install-pi.sh` with those publish directories
 
 If you prefer prebuilt artifacts instead of building on the Pi (from a cloned repo):
@@ -231,6 +232,8 @@ sudo /opt/tempest/install-pi.sh --update --yes
 ```
 
 `--update` also deletes leftover `/opt/tempest.bak.pre-update-*` directories (full copies of the install from earlier versions). That runs even when you are already on the latest release, so after this installer is on the Pi you can reclaim disk with the same command. Extract dirs under `/tmp` are removed when the update finishes or fails.
+
+When applying a newer release, `--update` also best-effort installs/upgrades the system **.NET 10** runtime (`dotnet` + `aspnetcore` under `/usr/share/dotnet`) if it is missing or older than 10.x. Release app binaries are self-contained, so a runtime install failure does not abort the app update.
 
 To reclaim space on a Pi that still has the old copies:
 
