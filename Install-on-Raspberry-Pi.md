@@ -231,7 +231,7 @@ Existing Pis need **one** CLI update or reinstall of a release that writes the h
 sudo /opt/tempest/install-pi.sh --update --yes
 ```
 
-`--update` also deletes leftover `/opt/tempest.bak.pre-update-*` directories (full copies of the install from earlier versions). That runs even when you are already on the latest release, so after this installer is on the Pi you can reclaim disk with the same command. Extract dirs under `/tmp` are removed when the update finishes or fails.
+`--update` rewrites `/etc/sudoers.d/tempest` and `/usr/local/sbin/tempest-update` on every run, including when you are already on the latest release, so a Pi with a missing or stale sudoers file (Restart/Exit/Reboot do nothing) is repaired by the same command. `--update` also deletes leftover `/opt/tempest.bak.pre-update-*` directories (full copies of the install from earlier versions). That runs even when you are already on the latest release, so after this installer is on the Pi you can reclaim disk with the same command. Extract dirs under `/tmp` are removed when the update finishes or fails.
 
 When applying a newer release, `--update` also best-effort installs/upgrades the system **.NET 10** runtime (`dotnet` + `aspnetcore` under `/usr/share/dotnet`) if it is missing or older than 10.x. Release app binaries are self-contained, so a runtime install failure does not abort the app update.
 
